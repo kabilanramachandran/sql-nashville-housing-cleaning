@@ -1,39 +1,39 @@
 # Nashville Housing Data Cleaning — SQL
 
-## Project Overview
-Real-world data cleaning project on Nashville housing 
-sales data using MySQL — identifying and fixing NULL values, 
-standardising inconsistent data, splitting address fields, 
-and building a clean reporting view.
+![Nashville Housing Data Cleaning — SQL dashboard](outputs/dashboard.png)
 
-## Business Problem
-Raw property sales data contained NULL addresses, inconsistent 
-Y/N flags, and unstructured address fields — making it unusable 
-for reporting. This project cleans and standardises the dataset 
-for downstream analytics.
+> MySQL data-cleaning pipeline turning raw Nashville housing records into a standardised, reporting-ready view.
 
-## Tools & Skills
-- MySQL — UPDATE, JOIN, CASE, ALTER TABLE, CREATE VIEW
-- Data Cleaning: NULL handling, string manipulation, deduplication
-- Data Standardisation: consistent formatting across all fields
+## Business problem
+Raw property data with NULL addresses, Y/N flags, and unstructured address fields cannot be reported on until it is cleaned and standardised.
 
-## Key Results
-- Fixed NULL property addresses using ParcelID matching
-- Standardised SoldAsVacant: Y/N → Yes/No across 30 records
-- Split PropertyAddress into Street + City columns
-- Identified: 1 null address, 2 null prices, 1 null owner name
-- Price trend: Nashville avg sale price rose from $195K (2013) 
-  to $274K (2016) — 40% increase over 3 years
-- Created clean SQL View (v_clean_nashville) with 28 verified records
+## Method & tools
+- MySQL: `nashville_data_cleaning.sql` — UPDATE/JOIN cleaning, CASE standardisation, address splitting (SUBSTRING_INDEX), NULL profiling, CREATE VIEW (`v_clean_nashville`)
+- Step screenshots in `screenshots/`
+- Dashboard visual above summarises the documented cleaning results
 
-## Screenshots
-![Standardisation](screenshots/01_sold_as_vacant.png)
-![Land Use Analysis](screenshots/02_land_use_analysis.png)
-![NULL Summary](screenshots/03_null_summary.png)
-![Price Trend](screenshots/04_price_by_year.png)
-![Clean View](screenshots/05_clean_view.png)
+## Key results
+| Result | Detail |
+|---|---|
+| SoldAsVacant standardised | Y/N → Yes/No across 30 records |
+| Address split | PropertyAddress → Street + City |
+| NULLs found | 1 address · 2 prices · 1 owner name |
+| Clean view | `v_clean_nashville`, 28 verified records |
+| Price trend | Avg $195K (2013) → $274K (2016), +40% |
 
-## Author
-**Kabilan Ramachandran**  
-linkedin.com/in/kabilan-ramachandran  
-github.com/kabilanramachandran
+## How to run
+Load the housing dataset into MySQL as `nashville_housing` in a `PortfolioProject` schema, then run `nashville_data_cleaning.sql`.
+
+## Skills shown
+SQL data cleaning · standardisation · NULL handling · reporting view design
+
+## Honest limitations
+Raw dataset is not included in this repo (SQL + screenshots are), and the cleaned sample is small (28-record view). Figures are from the original documented query results.
+
+## Work with me
+
+I help finance teams and founders with FP&A, dashboards, and automation — the same approach shown in this project, applied to your data.
+
+**Portfolio & services:** https://kabilanramachandran.github.io/
+
+*Kabilan Ramachandran — Finance, AI & Digital Solutions · MSc Business Analysis · CIMA in progress (Management Case Study level)*
