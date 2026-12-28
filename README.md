@@ -1,5 +1,7 @@
 # Nashville Housing Data Cleaning — SQL
 
+> Summary first, workings after.
+
 ![Nashville Housing Data Cleaning — SQL dashboard](outputs/dashboard.png)
 
 > MySQL data-cleaning pipeline turning raw Nashville housing records into a standardised, reporting-ready view.
